@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Para o meu amor ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --rose: #ff7eb3;
+      --bg-grad: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      --card: #fff;
+      --text: #111;
+      --postit: #fff9c4;
+    }
+
+    body.dark-mode {
+      --bg-grad: linear-gradient(135deg, #1a1a2e, #16213e);
+      --text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text); transition: 0.5s; }
+    body { background: var(--bg-grad); min-height: 100vh; overflow-x: hidden; }
+
+    .star { position: absolute; background: white; border-radius: 50%; opacity: 0; pointer-events: none; }
+    body.dark-mode .star { opacity: 0.5; animation: twinkle 2s infinite; }
+    @keyframes twinkle { 50% { opacity: 1; } }
+
+    header.hero { padding: 40px 16px; text-align: center; color: #fff; }
+    .hero h1 { margin: 0.2em 0 0.4em; font-size: 2.2rem; min-height: 1.2em; }
+
+    main { padding: 20px; max-width: 1000px; margin: 0 auto; }
+
+    .tela { position: fixed; width: 100%; height: 100%; top: 0; left: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 999; color: white; }
+    .tela .card { background: white; color: #222; padding: 20px; border-radius: 12px; text-align: center; min-width: 280px; }
+    .tela input { padding: 10px; border-radius: 6px; border: 1px solid #ccc; width: 100%; margin: 10px 0; }
+    .status { margin-top: 6px; font-weight: bold; }
+
+    section { margin: 40px 0; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(5px); }
+    h2 { color: var(--rose); border-bottom: 2px solid var(--rose); display: inline-block; margin-bottom: 15px; }
+
+    /* FOTOS MENORES */
+    .canvas-container { position: relative; width: 200px; height: 200px; margin: 20px auto; touch-action: none; border: 4px solid white; border-radius: 10px; }
+    canvas { position: absolute; top: 0; left: 0; z-index: 2; cursor: crosshair; width: 200px; height: 200px; }
+    .foto-secreta { width: 200px; height: 200px; object-fit: cover; position: absolute; top:0; left:0; z-index: 1; }
+
+    .timeline-item { background: rgba(255,255,255,0.15); padding: 12px; border-radius: 10px; border-left: 4px solid var(--rose); margin-bottom: 8px; }
+    .pote-container { background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; border: 2px dashed var(--rose); text-align: center; }
+
+    .galeria { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .galeria img { width: 150px; height: 150px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid white; }
+
+    .btn { padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; background: var(--rose); color: #fff; font-weight: bold; margin: 5px; }
+    .modal { display:none; position: fixed; inset: 0; background: rgba(0,0,0,.9); justify-content: center; align-items: center; z-index: 1000; }
+    .modal img { max-width: 90%; max-height: 80vh; border: 3px solid white; }
+
+    /* Estilo para a Chuva de Corações */
+    .coracao-chuva { position: fixed; color: #7e1248; font-size: 24px; pointer-events: none; z-index: 9999; animation: cair 3s linear forwards; }
+    @keyframes cair { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+  </style>
+</head>
+
+<body>
+
+  <div class="tela" id="tela">
+    <div class="card">
+      <h2>Acesso Privado ❤️</h2>
+      <input type="password" id="senha" placeholder="Sua senha">
+      <button class="btn" onclick="entrar()">Entrar</button>
+      <p id="status" class="status"></p>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1 id="tituloHero"></h1>
+    <p>Nossa história em cada detalhe.</p>
+  </header>
+
+
+    <section style="text-align:center;">
+      <h2>Nosso Tempo Juntos ⏳</h2>
+      <p id="contador" style="font-size: 1.3rem; font-weight: bold; color: var(--rose);"></p>
+      <p id="batidas" style="font-size: 1rem; color: #ff4d4d; margin-top: 5px;"></p>
+    </section>
+
+    <section>
+      <h2>Pote de Carinho 🍯</h2>
+      <div class="pote-container">
+        <p>Clique para tirar um motivo do meu amor:</p>
+        <button class="btn" onclick="sortearMensagem()">Tirar um papelzinho</button>
+        <div id="mensagemSorteada" style="margin-top:15px; font-weight:bold; color:var(--rose); font-style: italic;"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Desafio do Casal 🧠</h2>
+      <p>Qual a data do nosso primeiro beijo? (dd/mm)</p>
+      <input type="text" id="quizInput" placeholder="" style="padding:10px; border-radius:8px; width:100%; margin-bottom:10px;">
+      <button class="btn" onclick="verificarQuiz()">Verificar</button>
+      <p id="statusQuiz" style="margin-top:10px; font-weight:bold;"></p>
+    </section>
+
+    <section style="text-align:center;">
+      <h2>Raspadinha 🎨</h2>
+      <div class="canvas-container">
+        <img src="foto1.png.jpeg" class="foto-secreta">
+        <canvas id="scratchCanvas" width="200" height="200"></canvas>
+      </div>
+    </section>
+
+    <section id="jornada">
+      <h2>Nossa Jornada ❤️</h2>
+      <div id="timelineList"></div>
+    </section>
+
+    <section class="galeria">
+      <h2>Memórias</h2>
+      <div class="galeria" id="galeriaItens">
+        <img src="foto1.jpg.jpeg" onclick="abrirLightbox(this.src)" />
+        <img src="foto2.jpg.jpeg" onclick="abrirLightbox(this.src)" />
+        <img src="foto3 .jpg.jpeg" onclick="abrirLightbox(this.src)" />
+      </div>
+    </section>
+
+    <div id="lightbox" class="modal" onclick="this.style.display='none'"><img id="lightboxImg"></div>
+
+    <section id="cartas">
+      <h2>Minhas Notas para Você ✍️</h2>
+      <div id="cartasList"></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <textarea id="textoCarta" style="flex:1; border-radius:8px; padding:10px;" placeholder="Escreva algo..."></textarea>
+        <button class="btn" onclick="salvarCarta()">Salvar</button>
+      </div>
+    </section>
+
+    <section style="text-align:center;">
+      <div id="areaFrase" style="margin-bottom:15px; font-weight:bold; color:var(--rose); min-height:24px;"></div>
+      <button class="btn" onclick="mostrarFrase()">Frase do Dia</button>
+      <button class="btn" onclick="alternarModo()">Mudar Clima 🌙</button>
+      <button class="btn" onclick="final()">Final ❤️</button>
+    </section>
+  </main>
+
+  <div id="finalTela" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:9999; color:white; align-items:center; justify-content:center; text-align:center;">
+    <div>
+      <div style="font-size:80px">❤️</div>
+      <p id="textoFinal" style="opacity:0; transition:1s; font-size:24px;">Te amo infinito!</p>
+      <button class="btn" onclick="document.getElementById('finalTela').style.display='none'">Voltar</button>
+    </div>
+  </div>
+
+  <script>
+    const dataInicio = new Date("2024-09-29T00:00:00");
+    const senhaCorreta = "03082025";
+
+    const jornada = [
+      { d: "29/09/2024", e: "O dia em que nos conhecemos ❤️" },
+      { d: "03/08/2025", e: "Um dos dias mais especial pra mim, o dia que eu se tornei oficialmente a sua namorada.✨" }
+    ];
+
+    function entrar(){
+      if(document.getElementById('senha').value === senhaCorreta){
+        document.getElementById('status').textContent = "🟢 Acesso permitido 💚";
+        document.getElementById('status').style.color = "green";
+        setTimeout(() => {
+          document.getElementById('tela').style.display="none";
+          typewriter(); initScratch(); carregarJornada(); criarEstrelas();
+        }, 800);
+      } else {
+        document.getElementById('status').textContent = "❌ Senha incorreta";
+        document.getElementById('status').style.color = "red";
+      }
+    }
+
+    function typewriter() {
+      const el = document.getElementById("tituloHero");
+      const txt = "Para o meu amor ❤️";
+      let i = 0; el.innerHTML = "";
+      const t = setInterval(() => {
+        el.innerHTML += txt.charAt(i); i++;
+        if(i >= txt.length) clearInterval(t);
+      }, 100);
+    }
+
+    // CONTADOR E BATIDAS DO CORAÇÃO
+    setInterval(() => {
+      const agora = new Date();
+      const diff = agora - dataInicio;
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff / (1000*60*60)) % 24);
+      const m = Math.floor((diff / (1000*60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("contador").textContent = `${d}d ${h}h ${m}m ${s}s de felicidade! ❤️`;
+      
+      // Cálculo aproximado de batidas (80bpm)
+      const totalMinutos = Math.floor(diff / (1000 * 60));
+      const batidasEstimadas = (totalMinutos * 80).toLocaleString('pt-BR');
+      document.getElementById("batidas").textContent = `Meu coração já bateu ~${batidasEstimadas} vezes por você! 💓`;
+    }, 1000);
+
+    function sortearMensagem() {
+      const msgs = ["Seu sorriso é minha luz", "Amo seu jeito", "Você me faz melhor", "Te amo demais"];
+      document.getElementById("mensagemSorteada").textContent = msgs[Math.floor(Math.random()*msgs.length)];
+      chuvaDeCoracoes(); // Efeito extra ao sortear
+    }
+
+    function verificarQuiz() {
+      const r = document.getElementById("quizInput").value;
+      const st = document.getElementById("statusQuiz");
+      if(r === "29/09") { 
+        st.textContent = "Acertou! Te amo! 😍"; 
+        st.style.color = "green";
+        chuvaDeCoracoes(); // CHUVA DE CORAÇÕES AO ACERTAR
+      } else { 
+        st.textContent = "Tente de novo... ❤️"; 
+        st.style.color = "red"; 
+      }
+    }
+
+    function chuvaDeCoracoes() {
+      for (let i = 0; i < 15; i++) {
+        const c = document.createElement("div");
+        c.className = "coracao-chuva";
+        c.innerHTML = "❤️";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-5vh";
+        c.style.fontSize = Math.random() * 20 + 20 + "px";
+        c.style.animationDuration = Math.random() * 2 + 1 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    function mostrarFrase() {
+      const frases = ["Você é o meu hoje e todos os meus amanhãs.", "Meu lugar favorito é ao seu lado.", "Te amar é a melhor decisão que já tomei.", "Obrigada por seu o amor da minha vida.", "Prometo te amar pra sempre."];
+      document.getElementById("areaFrase").textContent = frases[Math.floor(Math.random()*frases.length)];
+    }
+
+    function carregarJornada() {
+      const list = document.getElementById("timelineList");
+      list.innerHTML = "";
+      jornada.forEach(it => {
+        const div = document.createElement("div");
+        div.className = "timeline-item";
+        div.innerHTML = `<strong>${it.d}</strong> — ${it.e}`;
+        list.appendChild(div);
+      });
+    }
+
+    function initScratch() {
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#bbb'; ctx.fillRect(0,0,200,200);
+      ctx.fillStyle = '#666'; ctx.font = '16px Arial'; ctx.fillText('Raspe aqui ❤️', 50, 100);
+      let dr = false;
+      const move = (e) => {
+        if(!dr) return;
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX || e.touches[0].clientX) - r.left;
+        const y = (e.clientY || e.touches[0].clientY) - r.top;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.fill();
+      };
+      canvas.onmousedown = () => dr = true; canvas.onmouseup = () => dr = false;
+      canvas.onmousemove = move; canvas.ontouchstart = () => dr = true; canvas.ontouchmove = move;
+    }
+
+    function alternarModo() { document.body.classList.toggle("dark-mode"); }
+
+    function criarEstrelas() {
+      for(let i=0; i<30; i++) {
+        const s = document.createElement("div"); s.className = "star";
+        s.style.left = Math.random()*100+"vw"; s.style.top = Math.random()*100+"vh";
+        s.style.width = "2px"; s.style.height = "2px"; document.body.appendChild(s);
+      }
+    }
+
+    function salvarCarta(){
+      const t = document.getElementById("textoCarta").value;
+      if(t){
+        const c = JSON.parse(localStorage.getItem("cartas")||"[]");
+        c.push({text: t}); localStorage.setItem("cartas", JSON.stringify(c));
+        document.getElementById("textoCarta").value = ""; renderCartas();
+      }
+    }
+    function renderCartas(){
+      const l = document.getElementById("cartasList"); l.innerHTML = "";
+      JSON.parse(localStorage.getItem("cartas")||"[]").forEach(c => {
+        const d = document.createElement("div"); d.className="timeline-item"; d.innerHTML = c.text; l.appendChild(d);
+      });
+    }
+    renderCartas();
+
+    function abrirLightbox(s){ document.getElementById("lightboxImg").src=s; document.getElementById("lightbox").style.display="flex"; }
+    function final(){ document.getElementById("finalTela").style.display="flex"; setTimeout(()=>document.getElementById("textoFinal").style.opacity="1",100); }
+  </script>
+</body>
+</html>
